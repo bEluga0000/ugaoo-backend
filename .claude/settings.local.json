@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(npx vite *)",
+      "Bash(xargs ls -la)",
+      "Bash(perl -0777 -i -e 's/\\\\n\\\\s+\\\\.limit\\\\\\(input\\\\.limit\\\\\\)\\\\n\\\\s+\\\\.offset\\\\\\(input\\\\.offset\\\\\\);/;/g' -e 's/\\\\.limit\\\\\\(input\\\\.limit\\\\\\)\\\\.offset\\\\\\(input\\\\.offset\\\\\\)//g' -e 's/if \\\\\\(!paginate\\\\\\) return query;\\\\n\\\\s+return query;/return query;/g' *.ts)",
+      "Bash(git diff *)",
+      "Read(//tmp/**)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(echo \"Frontend exit: $?\")",
+      "Bash(echo \"Backend exit: $?\")",
+      "Bash(awk -F: '$2 >= 888 && $2 <= 980')",
+      "Bash(awk 'NR>=888 && NR<=980' /Users/belu/Documents/industree/backend/src/models/dashboard/dashboardModel.ts)"
+    ],
+    "additionalDirectories": [
+      "/Users/belu/Documents/industree/frontend",
+      "/Users/belu/Documents/industree/new-industree-server",
+      "/Users/belu/Documents/industree/new-ui"
+    ]
+  }
+}

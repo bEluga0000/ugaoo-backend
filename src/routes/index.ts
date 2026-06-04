@@ -1,0 +1,96 @@
+import type { Express } from 'express';
+import { getConfig } from '../config/env';
+import { createAuthRoutes } from './auth';
+import { createMasterDataRoutes } from './admin/masterdata/masterData';
+import { createProjectRoutes } from './admin/masterdata/project';
+import { createBaselineQuestionRoutes } from './admin/settings/baselineQuestion';
+import { createMBTRoutes } from './mbt';
+import { createVillageRoutes } from './admin/locations/village';
+import { createStateRoutes } from './admin/locations/state';
+import { createDataGroupRoutes } from './admin/masterdata/dataGroup';
+import { createDistrictRoutes } from './admin/locations/district';
+import { createBlockRoutes } from './admin/locations/block';
+import { createLocationOptionsRoutes } from './admin/locations/locationOption';
+import { createPanchayatRoutes } from './admin/locations/panchayat';
+import { createStaffRoutes } from './admin/users/staffs';
+import { createBaselineReportRoutes } from './reports/baselineReport';
+import { createLandAssessmentReportRoutes } from './reports/landAssessmentReport';
+import { createSoilSampleReportRoutes } from './reports/soilSampleReport';
+import { createSoilTestReportRoutes } from './reports/soilTestReport';
+import { createMobilizationMeetingReportRoutes } from './reports/mobilizationMeetingReport';
+import { createCrpTrainingReportRoutes } from './reports/crpTrainingReport';
+import { createFarmerTrainingReportRoutes } from './reports/farmerTrainingReport';
+import { createLandPreparationReportRoutes } from './reports/landPreparationReport';
+import { createPlantationReportRoutes } from './reports/plantationReport';
+import { createPlantationMonitoringReportRoutes } from './reports/plantationMonitoringReport';
+import { createFarmerDiaryReportRoutes } from './reports/farmerDiaryReport';
+import { createFarmerRoutes } from './farmers/farmerRoute';
+import { createBaselineRoutes } from './baseline/baselineRoute';
+import { createLandVerificationRoutes } from './landVerification/landVerificationRoute';
+import { createLandVerificationQuestionRoutes } from './landVerification/landVerificationQuestionRoute';
+import { createSoilSampleQuestionRoutes } from './admin/settings/soilSampleQuestion';
+import { createPlantationQuestionRoutes } from './admin/settings/plantationQuestion';
+import { createMonitoringQuestionRoutes } from './admin/settings/monitoringQuestion';
+import { createFarmerDiaryQuestionRoutes } from './admin/settings/farmerDiaryQuestion';
+import { createSoilSamplesRoutes } from './soilSamples/soilSamplesRoute';
+import { createPlantationRoutes } from './plantation/plantationRoute';
+import { createFarmerDiaryRoutes } from './farmerDiary/farmerDiaryRoute';
+import { createDashboardRoutes } from './dashboard/dashboardRoute';
+import { createSurveyRoutes } from './surveys/surveyRoute';
+import { createTrainerRoutes } from './trainers/trainerRoute';
+import { createSupplierRoutes } from './suppliers/supplierRoute';
+import { createLocationAssignmentRoutes } from './admin/users/locationAssignment';
+
+export function setupRoutes(app: Express): void {
+  const config = getConfig();
+  const prefix = config.API_PREFIX;
+
+  // Use specific HTTP methods, not app.use()
+  app.use(`${prefix}/auth`, createAuthRoutes());
+  app.use(`${prefix}/data-group`, createDataGroupRoutes());
+  app.use(`${prefix}/master-data`, createMasterDataRoutes());
+  app.use(`${prefix}/state`, createStateRoutes());
+  app.use(`${prefix}/district`, createDistrictRoutes());
+  app.use(`${prefix}/block`, createBlockRoutes());
+  app.use(`${prefix}/project`, createProjectRoutes());
+  app.use(`${prefix}/village`, createVillageRoutes());
+  app.use(`${prefix}/baseline-questions`, createBaselineQuestionRoutes());
+  app.use(`${prefix}/mbt`, createMBTRoutes());
+  app.use(`${prefix}/location-options`, createLocationOptionsRoutes());
+  app.use(`${prefix}/panchayats`, createPanchayatRoutes());
+  app.use(`${prefix}/staff`, createStaffRoutes());
+  app.use(`${prefix}/assign-location`, createLocationAssignmentRoutes());
+  app.use(`${prefix}/farmers`, createFarmerRoutes());
+  app.use(`${prefix}/baseline`, createBaselineRoutes());
+  app.use(`${prefix}/land-verification`, createLandVerificationRoutes());
+  app.use(`${prefix}/land-verification-questions`, createLandVerificationQuestionRoutes());
+  app.use(`${prefix}/soilSample-questions`, createSoilSampleQuestionRoutes());
+  app.use(`${prefix}/plantation-questions`, createPlantationQuestionRoutes());
+  app.use(`${prefix}/monitoring-questions`, createMonitoringQuestionRoutes());
+  app.use(`${prefix}/farmer-diary-questions`, createFarmerDiaryQuestionRoutes());
+  app.use(`${prefix}/soil-samples`, createSoilSamplesRoutes());
+  app.use(`${prefix}/plantation`, createPlantationRoutes());
+  app.use(`${prefix}/farmer-diary`, createFarmerDiaryRoutes());
+  app.use(`${prefix}/dashboard`, createDashboardRoutes());
+  app.use(`${prefix}/surveys`, createSurveyRoutes());
+  app.use(`${prefix}/trainer`, createTrainerRoutes());
+  app.use(`${prefix}/supplier-details`, createSupplierRoutes());
+  app.use(`${prefix}/reports/baseline`, createBaselineReportRoutes());
+  app.use(`${prefix}/reports/land-assessment`, createLandAssessmentReportRoutes());
+  app.use(`${prefix}/reports/soil-sample`, createSoilSampleReportRoutes());
+  app.use(`${prefix}/reports/soil-test`, createSoilTestReportRoutes());
+  app.use(`${prefix}/reports/mobilization-meeting`, createMobilizationMeetingReportRoutes());
+  app.use(`${prefix}/reports/crp-training`, createCrpTrainingReportRoutes());
+  app.use(`${prefix}/reports/farmer-training`, createFarmerTrainingReportRoutes());
+  app.use(`${prefix}/reports/land-preparation`, createLandPreparationReportRoutes());
+  app.use(`${prefix}/reports/plantation`, createPlantationReportRoutes());
+  app.use(`${prefix}/reports/plantation-monitoring`, createPlantationMonitoringReportRoutes());
+  app.use(`${prefix}/reports/farmer-diary`, createFarmerDiaryReportRoutes());
+  app.post(`${prefix}/auth/register`, (_req, res) => {
+    res.json({ message: 'Register' });
+  });
+
+  app.get(`${prefix}/users`, (_req, res) => {
+    res.json({ message: 'List users' });
+  });
+}
